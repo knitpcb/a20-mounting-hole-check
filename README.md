@@ -2,7 +2,13 @@
 
 [下载完整工程 / Download ZIP](https://github.com/knitpcb/a20-mounting-hole-check/blob/main/a20-mounting-hole-check.zip?raw=true)　·　[Knit](https://knitpcb.com)
 
-把两份 A20 布局叠在一起，AI 按截图摆出的安装孔能跟人工板对齐吗？ / Can a layout made from screenshots match the four mounting holes on the manual board?
+同一套原理图，工程师用 Knit 做的布局，四个安装孔能和人工板对齐吗？
+
+Can a PCB laid out with Knit match the four mounting holes on a manual layout made from the same schematic?
+
+主对照是同一个 A20 工程包中的 manual 与 replay。两块板的 205 个器件都能逐一对应到六页原理图。Knit 从原理图导入网表与封装，工程师给出板框尺寸，并在布局过程中提供位置参考图，先用于端子等器件，再用于整板重排。软件报告按图估位，接口朝向有待核验。四个孔在电源页接地。孔心要落在机壳的哪个位置，还需结构尺寸。以 J105 为例，工程变更记录添加了 MH D6mm H3mm 封装，并把 1 脚接入 GND。板上的孔心坐标请查 PCB 文件。
+
+The manual and replay boards come from one A20 project. All 205 components on each board match the six schematic sheets. Knit imported the netlist and footprints from the schematic. The engineer gave the board dimensions and added an image for placement, first for terminals and other parts, then for a full-board pass. Knit reported estimates and flagged connector orientation for review. The power sheet shows four grounded holes. The enclosure determines where their centers need to be. For J105, the change log adds the MH D6mm H3mm footprint and connects pin 1 to ground. Check the PCB files for the actual coordinates.
 
 在本地解压仓库中的 ZIP。打开 **compare.html**，不需要联网。默认看右上角的 J105。左侧是参考，右侧是待检查的板。先选 J102，再点“切到按位号”，观察左下对应点为何跑到上排。切回“按位置”后看右上。手边有 Knit 和支持的 AD 时，复制 replay 目录，用 **prompt-zh.txt** 做一次只读核查。问题和答案分开，勿把下面的答案发给工具。
 
@@ -11,12 +17,12 @@ Extract the project ZIP and open **compare.html** offline. Pick J102 and switch 
 | 目录 Folder | 内容 Board | 用途 What to check |
 |---|---|---|
 | manual | 已有走线的手工布局 / Routed manual layout | 孔位对照 / Reference coordinates |
-| replay | 参考截图、多轮调整的布局 / Screenshot-assisted layout | 与参考孔心的偏移 / Hole offsets |
+| replay | 基于原理图的 Knit 辅助布局 / Schematic-based layout with Knit | 与参考孔心的偏移 / Hole offsets |
 | fixed | 同款板另一次布局 / Separate session | 开始时已定位 4 孔和 7 个连接器 / Four holes and seven connectors placed at the start |
 
-三份保存板各有 205 个器件、772 个焊盘，161 个网络的引脚归属相同。板框名义尺寸为 197 × 100 mm，圆角细节不同。人工板有 4 个底层器件，另两板器件在顶层。参考图原始版本未确认。布线和约束有别，不作同条件优劣判断。
+三份保存板各有 205 个器件、772 个焊盘，161 个网络的引脚归属相同。板框名义尺寸为 197 × 100 mm，圆角细节不同。人工板有 4 个底层器件，另两板器件在顶层。fixed 来自另一次操作，电源及主控页文件与主对照有别。布线和约束有别，不作同条件优劣判断。
 
-Each file has 205 components, 772 pads and matching pin assignments across 161 nets. The boards are nominally 197 × 100 mm with different corner details. The manual board has four parts on the bottom. The other boards have all parts on top. The exact screenshot revision is unknown. The sessions used different instructions.
+Each file has 205 components, 772 pads and matching pin assignments across 161 nets. The boards are nominally 197 × 100 mm with different corner details. The manual board has four parts on the bottom. The other boards have all parts on top. The power and controller sheet files in fixed differ from the primary pair. The sessions used different instructions.
 
 **对位 / Hole matching**
 
@@ -28,7 +34,7 @@ The four grounded holes have 3 mm drills and 6 mm pads. The viewer uses the pair
 
 在对照页选择焊盘对，切换右板 replay 和 fixed，对照 W5500_CLK 的 R204.1 与 U302.33。表中含 115 个三版共有的双焊盘网络，仅保留焊盘标识唯一、分属不同顶层器件的配对。间距为焊盘中心直线距离。三板分别约 8.75、9.17、32.46 mm。孔位匹配不能代替走线检查，三者的间距差不能归因于先固定孔位。
 
-Select a pad pair in the viewer, then switch the right board between replay and fixed. The 115 shared two-pad nets have uniquely identified pins on different top-side components. On W5500_CLK the distance from R204.1 to U302.33 is about 8.75, 9.17 and 32.46 mm across the three boards. These are straight-line pad distances. Route length, electrical performance and the cause of a difference require separate checks.
+Choose English in the viewer. Select a pad pair, then switch the right board between replay and fixed. The 115 shared two-pad nets have uniquely identified pins on different top-side components. On W5500_CLK the distance from R204.1 to U302.33 is about 8.75, 9.17 and 32.46 mm across the three boards. These are straight-line pad distances. Route length, electrical performance and the cause of a difference require separate checks.
 
 
 ## 在副本试一次 / Try it on a copy
