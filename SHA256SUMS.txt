@@ -1,2 +1,2 @@
-f1e41eff5a11094918b39a9f7c824d4f4ddd668c1ce3ad3229884a675b208843  A20-layout-comparison.zip
+1ceacd3ce35750d0fcb7229a77d3d9f0847dca2022e34acec3bc4aa3f07ffb41  A20-layout-comparison.zip
 501fa59243bcdf852636cfb19003a99f1149d9b7a25406728bc2a8a067d61940  a20-mounting-hole-check.zip
